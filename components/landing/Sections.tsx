@@ -488,6 +488,7 @@ export function Footer({ linkPrefix = "" }: { linkPrefix?: string } = {}) {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">Product</p>
             <ul className="space-y-2.5 text-sm">
               <li><a href={`${linkPrefix}#platform`} className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Platform</a></li>
+              <li><a href="/pricing" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Pricing</a></li>
               <li><a href={`${linkPrefix}#channels`} className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Channels</a></li>
               <li><a href={`${linkPrefix}#ai`} className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">AI</a></li>
               <li><a href={`${linkPrefix}#pipeline`} className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Sales pipeline</a></li>
