@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PhoneField from "./PhoneField";
 import CountrySelect from "./CountrySelect";
+import { submitDemoThroughWidget } from "@/lib/crmWidget";
 
 export default function DemoForm() {
   const [status, setStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
@@ -20,7 +21,29 @@ export default function DemoForm() {
     setBusy(true);
     setStatus(null);
     const fd = new FormData(form);
+    const demo = {
+      name: String(fd.get("name") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      whatsapp: phone,
+      company: String(fd.get("company") ?? "").trim(),
+      country,
+      size: String(fd.get("size") ?? ""),
+      message: String(fd.get("message") ?? "").trim(),
+    };
     try {
+      // Preferred path: hand the request to the CRM chat widget, which opens on submit.
+      const sentInWidget = await submitDemoThroughWidget(demo);
+      if (sentInWidget) {
+        setStatus({
+          type: "ok",
+          text: "Thanks! Your demo request is in the chat — we'll follow up there shortly.",
+        });
+        form.reset();
+        setPhone("");
+        setCountry("");
+        return;
+      }
+
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
