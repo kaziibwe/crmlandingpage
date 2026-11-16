@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, SEO_TITLE, SEO_DESCRIPTION, SEO_KEYWORDS } from "@/lib/site";
+import CommunicationWidgets from "@/components/landing/CommunicationWidgets";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-slate-50 text-slate-700 dark:bg-[#0b1120] dark:text-slate-300">
         {children}
+        <CommunicationWidgets />
       </body>
     </html>
   );
