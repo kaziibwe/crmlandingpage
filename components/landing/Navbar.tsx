@@ -67,6 +67,7 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
             <a href={`${linkPrefix}#channels`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Channels</a>
             <a href={`${linkPrefix}#ai`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">AI</a>
             <a href={`${linkPrefix}#pipeline`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Sales</a>
+            <a href="/pricing" className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Pricing</a>
             <a href={`${linkPrefix}#security`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Security</a>
           </div>
 
@@ -111,6 +112,7 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
         <a href={`${linkPrefix}#channels`} className="block text-slate-600 dark:text-slate-300">Channels</a>
         <a href={`${linkPrefix}#ai`} className="block text-slate-600 dark:text-slate-300">AI</a>
         <a href={`${linkPrefix}#pipeline`} className="block text-slate-600 dark:text-slate-300">Sales</a>
+        <a href="/pricing" className="block text-slate-600 dark:text-slate-300">Pricing</a>
         <a href={`${linkPrefix}#security`} className="block text-slate-600 dark:text-slate-300">Security</a>
         <a href="https://crm.eternitycrm.com/login" className="block text-slate-600 dark:text-slate-300">Sign in</a>
       </div>
