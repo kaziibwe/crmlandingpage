@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import LegalComingSoonPage from "@/components/landing/LegalComingSoon";
+import LegalDocument from "@/components/landing/LegalDocument";
+import { EFFECTIVE_DATE, PRIVACY } from "./content";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How EternityCrm collects, uses, and protects your personal data. Full privacy policy coming soon.",
+    "How EternityCRM collects, uses, shares, and protects personal and business information.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
-  return (
-    <LegalComingSoonPage
-      title="Privacy Policy"
-      description="We take your privacy seriously. This policy will explain what data we collect, how we use it, and the choices you have."
-      path="/privacy"
-    />
-  );
+  return <LegalDocument title="Privacy Policy" effectiveDate={EFFECTIVE_DATE} content={PRIVACY} />;
 }
