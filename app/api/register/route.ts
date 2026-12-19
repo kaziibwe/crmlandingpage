@@ -63,7 +63,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[register]", err);
     return NextResponse.json(
-      { error: "Something went wrong. Please email us directly at alfredkaziibwe19@gmail.com." },
+      { error: "Something went wrong. Please email us directly at info@eternitycrm.com." },
       { status: 500 }
     );
   }

@@ -7,6 +7,7 @@ import Reveal from "@/components/landing/Reveal";
 import AnchorNav from "@/components/landing/AnchorNav";
 import StackDeck from "@/components/landing/StackDeck";
 import DemoForm from "@/components/landing/DemoForm";
+import AiCustomers from "@/components/landing/AiCustomers";
 import {
   ProblemSolution,
   Channels,
@@ -49,7 +50,7 @@ const JSON_LD = {
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+256785557587",
-        email: "alfredkaziibwe19@gmail.com",
+        email: "info@eternitycrm.com",
         contactType: "customer service",
         availableLanguage: ["English"],
       },
@@ -94,6 +95,7 @@ export default function LandingPage() {
         <Security />
         <Faq />
       </div>
+      <AiCustomers />
       <DemoSection />
       <FinalCta />
       <Footer />
@@ -104,7 +106,6 @@ export default function LandingPage() {
 function DemoSection() {
   return (
     <section id="demo" className="py-20 md:py-28 px-4 sm:px-6 bg-white dark:bg-slate-950/60 border-y border-slate-100 dark:border-slate-800/70 relative overflow-hidden">
-      <div className="glow w-[420px] h-[420px] bg-blue-400/25 dark:bg-blue-600/20 bottom-[-140px] left-1/2 -translate-x-1/2"></div>
       <div className="max-w-2xl mx-auto relative">
         <div className="reveal text-center">
           <p className="eyebrow justify-center"><i className="fas fa-calendar-check"></i> Book a demo</p>

@@ -26,8 +26,7 @@ export function ProblemSolution() {
             <p className="text-sm text-slate-400 dark:text-slate-500 mt-6 leading-relaxed">Context lives in silos. Leads slip through. Nobody knows who spoke to whom — or what happens next.</p>
           </div>
 
-          <div className="reveal card p-7 md:p-9 relative overflow-hidden bg-gradient-to-br from-blue-50/70 via-white to-violet-50/70 dark:from-blue-950/30 dark:via-slate-950/60 dark:to-violet-950/30" data-delay="2">
-            <div className="absolute -top-16 -right-16 w-56 h-56 bg-blue-500/10 rounded-full blur-3xl"></div>
+          <div className="reveal card p-7 md:p-9 relative overflow-hidden bg-slate-50 dark:bg-slate-900" data-delay="2">
             <span className="chip bg-blue-50 text-blue-600 border-blue-200/70 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70 mb-5">
               <i className="fas fa-infinity"></i> With EternityCRM
             </span>
@@ -50,7 +49,6 @@ export function ProblemSolution() {
 export function Channels() {
   return (
     <section id="channels" className="py-20 md:py-28 px-4 sm:px-6 bg-white dark:bg-slate-950/60 border-y border-slate-100 dark:border-slate-800/70 relative overflow-hidden">
-      <div className="glow w-[460px] h-[460px] bg-blue-400/25 dark:bg-blue-600/20 -top-32 right-[-140px]"></div>
       <div className="max-w-7xl mx-auto relative">
         <div className="reveal max-w-2xl">
           <p className="eyebrow"><i className="fas fa-tower-broadcast"></i> Omnichannel communication</p>
@@ -84,15 +82,15 @@ export function Channels() {
             </div>
             <div className="hidden lg:flex justify-center py-3 text-blue-400/70"><i className="fas fa-arrow-down-long text-lg"></i></div>
             <div className="grid sm:grid-cols-2 gap-3 mt-3 lg:mt-0">
-              <div className="card p-4 flex items-center gap-3 bg-gradient-to-r from-blue-50/80 to-white dark:from-blue-950/40 dark:to-slate-950/60">
-                <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center shrink-0"><i className="fas fa-inbox text-white text-sm"></i></span>
+              <div className="card p-4 flex items-center gap-3 bg-slate-50 dark:bg-slate-900">
+                <span className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i className="fas fa-inbox text-white text-sm"></i></span>
                 <div>
                   <p className="text-sm font-semibold text-slate-800 dark:text-white">Unified customer timeline</p>
                   <p className="text-[11px] text-slate-400">Every message, call &amp; note in one thread</p>
                 </div>
               </div>
-              <div className="card p-4 flex items-center gap-3 bg-gradient-to-r from-white to-violet-50/80 dark:from-slate-950/60 dark:to-violet-950/40">
-                <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shrink-0"><i className="fas fa-heart-pulse text-white text-sm"></i></span>
+              <div className="card p-4 flex items-center gap-3 bg-slate-50 dark:bg-slate-900">
+                <span className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i className="fas fa-heart-pulse text-white text-sm"></i></span>
                 <div>
                   <p className="text-sm font-semibold text-slate-800 dark:text-white">Delivery &amp; quality tracking</p>
                   <p className="text-[11px] text-slate-400">Sent → delivered → read, with retries</p>
@@ -104,7 +102,7 @@ export function Channels() {
           <div className="reveal" data-delay="1">
             <div className="mockup max-w-md mx-auto">
               <div className="mockup-bar !py-2.5">
-                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-xs font-bold">SN</span>
+                <span className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-xs font-bold">SN</span>
                 <div className="ml-2">
                   <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Sarah Nakato · Nakato Events</p>
                   <p className="text-[10px] text-slate-400">Deal: Corporate event package · Negotiation</p>
@@ -152,7 +150,6 @@ export function Channels() {
 export function AiSection() {
   return (
     <section id="ai" className="py-20 md:py-28 px-4 sm:px-6 relative overflow-hidden">
-      <div className="glow w-[500px] h-[500px] bg-violet-400/25 dark:bg-violet-600/20 top-0 left-[-160px]"></div>
       <div className="max-w-7xl mx-auto relative">
         <div className="reveal text-center max-w-2xl mx-auto">
           <p className="eyebrow justify-center"><i className="fas fa-microchip"></i> AI that works alongside your team</p>
@@ -169,7 +166,7 @@ export function AiSection() {
             </div>
             <div className="card card-hover p-5 text-center flow-line">
               <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto"><i className="fas fa-brain text-violet-500"></i></span>
-              <p className="text-sm font-semibold text-slate-810 dark:text-white mt-3">AI understands</p>
+              <p className="text-sm font-semibold text-slate-800 dark:text-white mt-3">AI understands</p>
               <p className="text-[11px] text-slate-400 mt-1.5">Intent parsed via your chosen text &amp; voice models</p>
             </div>
             <div className="card card-hover p-5 text-center flow-line">
@@ -183,7 +180,7 @@ export function AiSection() {
               <p className="text-[11px] text-slate-400 mt-1.5">Drafts a reply grounded in your knowledge base</p>
             </div>
             <div className="card card-hover p-5 text-center">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center mx-auto"><i className="fas fa-user-check text-white"></i></span>
+              <span className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center mx-auto"><i className="fas fa-user-check text-white"></i></span>
               <p className="text-sm font-semibold text-slate-800 dark:text-white mt-3">Team takes over</p>
               <p className="text-[11px] text-slate-400 mt-1.5">Sales gets full context, human-in-the-loop</p>
             </div>
@@ -289,7 +286,7 @@ export function Customer360() {
           <div className="reveal" data-delay="1">
             <div className="mockup max-w-md mx-auto lg:mx-0">
               <div className="mockup-bar !py-2.5">
-                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center text-white text-xs font-bold">JM</span>
+                <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold">JM</span>
                 <div>
                   <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">James Mugisha</p>
                   <p className="text-[10px] text-slate-400">Mugisha Logistics · Account</p>
@@ -313,7 +310,7 @@ export function Customer360() {
                   </div>
                   <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 dark:border-slate-800 p-2.5">
                     <i className="fas fa-sticky-note text-amber-400 text-sm w-5"></i>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-300 flex-1">Note: prefers WhatsApp over email <span className="text-slate-400">? 5d ago</span></p>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 flex-1">Note: prefers WhatsApp over email <span className="text-slate-400">· 5d ago</span></p>
                   </div>
                   <div className="flex items-center gap-2.5 rounded-xl border border-slate-100 dark:border-slate-800 p-2.5">
                     <i className="fas fa-money-check-dollar text-emerald-500 text-sm w-5"></i>
@@ -342,23 +339,23 @@ export function Automation() {
         <div className="reveal mt-14 max-w-3xl mx-auto">
           <div className="space-y-0">
             <div className="flex gap-4 items-start">
-              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center shrink-0"><i className="fas fa-spider text-orange-500"></i></span><span className="w-px h-8 bg-gradient-to-b from-blue-300 to-violet-300 dark:from-blue-800 dark:to-violet-800 mt-1"></span></div>
+              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center shrink-0"><i className="fas fa-spider text-orange-500"></i></span><span className="w-px h-8 bg-slate-200 dark:bg-slate-700 mt-1"></span></div>
               <div className="pb-6"><p className="text-sm font-bold text-slate-800 dark:text-white">New leads are captured</p><p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">Scraped from Google Maps &amp; LinkedIn, scanned from QR codes at events, or imported in bulk.</p></div>
             </div>
             <div className="flex gap-4 items-start">
-              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-list-check text-blue-500"></i></span><span className="w-px h-8 bg-gradient-to-b from-blue-300 to-violet-300 dark:from-blue-800 dark:to-violet-800 mt-1"></span></div>
+              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-list-check text-blue-500"></i></span><span className="w-px h-8 bg-slate-200 dark:bg-slate-700 mt-1"></span></div>
               <div className="pb-6"><p className="text-sm font-bold text-slate-800 dark:text-white">Leads are added to a list</p><p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">Segmented into lead lists — ready for targeting.</p></div>
             </div>
             <div className="flex gap-4 items-start">
-              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-bullhorn text-amber-500"></i></span><span className="w-px h-8 bg-gradient-to-b from-blue-300 to-violet-300 dark:from-blue-800 dark:to-violet-800 mt-1"></span></div>
+              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-bullhorn text-amber-500"></i></span><span className="w-px h-8 bg-slate-200 dark:bg-slate-700 mt-1"></span></div>
               <div className="pb-6"><p className="text-sm font-bold text-slate-800 dark:text-white">A campaign goes out</p><p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">WhatsApp templates, email, SMS or call scripts — scheduled in batches and dispatched by workers.</p></div>
             </div>
             <div className="flex gap-4 items-start">
-              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-envelope-circle-check text-cyan-500"></i></span><span className="w-px h-8 bg-gradient-to-b from-blue-300 to-violet-300 dark:from-blue-800 dark:to-violet-800 mt-1"></span></div>
+              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0"><i className="fas fa-envelope-circle-check text-cyan-500"></i></span><span className="w-px h-8 bg-slate-200 dark:bg-slate-700 mt-1"></span></div>
               <div className="pb-6"><p className="text-sm font-bold text-slate-800 dark:text-white">Delivery is tracked &amp; retried</p><p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">Accepted → sent → delivered → read. Failures auto-retry with one-click retry passes when needed.</p></div>
             </div>
             <div className="flex gap-4 items-start">
-              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center shrink-0"><i className="fas fa-bell text-white text-sm"></i></span></div>
+              <div className="flex flex-col items-center"><span className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i className="fas fa-bell text-white text-sm"></i></span></div>
               <div><p className="text-sm font-bold text-slate-800 dark:text-white">Your team gets the warm lead</p><p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">Replies land in the customer timeline — with AI suggestions ready.</p></div>
             </div>
           </div>
@@ -450,15 +447,12 @@ export function FinalCta() {
   return (
     <section className="py-20 md:py-28 px-4 sm:px-6">
       <div className="reveal max-w-5xl mx-auto">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-violet-700 px-6 py-16 md:py-20 text-center">
-          <div className="absolute -top-24 -left-24 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-violet-400/20 rounded-full blur-3xl"></div>
+        <div className="relative overflow-hidden rounded-3xl bg-blue-700 px-6 py-16 md:py-20 text-center">
           <div className="relative">
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">Turn every customer conversation into an opportunity.</h2>
             <p className="text-blue-100 text-lg mt-4 max-w-xl mx-auto">Unify your channels, pipeline and AI in one workspace.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-9">
-              <a href="#demo" className="inline-flex items-center justify-center gap-2 bg-white text-blue-700 font-semibold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition">Get started</a>
-              <a href="#demo" className="inline-flex items-center justify-center gap-2 border border-white/40 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition">Book a demo</a>
+              <a href="#demo" className="inline-flex items-center justify-center gap-2 bg-white text-blue-700 font-semibold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition">Book a demo</a>
             </div>
           </div>
         </div>
@@ -509,7 +503,6 @@ export function Footer({ linkPrefix = "" }: { linkPrefix?: string } = {}) {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">Contact</p>
             <ul className="space-y-2.5 text-sm">
               <li><a href="mailto:info@eternitycrm.com" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition break-all"><i className="fas fa-envelope mr-2 text-slate-400"></i>info@eternitycrm.com</a></li>
-              <li><a href="mailto:alfredkaziibwe19@gmail.com" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition break-all"><i className="fas fa-at mr-2 text-slate-400"></i>alfredkaziibwe19@gmail.com</a></li>
               <li><a href="tel:+256785557587" className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition"><i className="fas fa-phone mr-2 text-slate-400"></i>+256 785 557 587</a></li>
               <li className="text-slate-400 dark:text-slate-500"><i className="fab fa-whatsapp mr-2 text-emerald-500"></i>WhatsApp &amp; calls welcome</li>
             </ul>

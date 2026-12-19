@@ -27,8 +27,6 @@ export default async function OgImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           backgroundColor: "#0b1120",
-          backgroundImage:
-            "radial-gradient(circle at 85% 15%, rgba(124,58,237,0.35), transparent 45%), radial-gradient(circle at 10% 90%, rgba(37,99,235,0.35), transparent 45%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -49,7 +47,7 @@ export default async function OgImage() {
                 width: 84,
                 height: 84,
                 borderRadius: 20,
-                background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+                background: "#2563eb",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -80,9 +78,7 @@ export default async function OgImage() {
             One CRM for every{" "}
             <span
               style={{
-                background: "linear-gradient(90deg, #60a5fa, #a78bfa)",
-                backgroundClip: "text",
-                color: "transparent",
+                color: "#60a5fa",
               }}
             >
               customer conversation.

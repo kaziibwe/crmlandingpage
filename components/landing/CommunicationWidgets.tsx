@@ -16,13 +16,13 @@ export default function CommunicationWidgets() {
 
   return (
     <>
-      {/* WhatsApp — bottom left, mirroring the CRM communication widget on the right */}
+      {/* WhatsApp — bottom right, stacked above the CRM communication widget */}
       <a
         href={WHATSAPP_HREF}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with EternityCRM on WhatsApp"
-        className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+        className="fixed bottom-24 right-5 sm:right-6 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
       >
         <i className="fab fa-whatsapp text-3xl" aria-hidden="true"></i>
       </a>

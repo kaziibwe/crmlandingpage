@@ -175,7 +175,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       }`}
     >
       {plan.highlighted && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-md">
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-md">
           Recommended
         </span>
       )}
@@ -244,8 +244,6 @@ export default function PricingPage() {
       <main>
         {/* Intro */}
         <section className="relative overflow-hidden pt-32 md:pt-40 pb-10 md:pb-14 px-4 sm:px-6">
-          <div className="glow w-[420px] h-[420px] bg-blue-400/25 dark:bg-blue-600/20 top-[-180px] left-1/2 -translate-x-1/2"></div>
-          <div className="glow w-[320px] h-[320px] bg-violet-400/20 dark:bg-violet-600/20 top-[-80px] right-[-120px]"></div>
           <div className="relative max-w-3xl mx-auto text-center">
             <p className="eyebrow justify-center">
               <i className="fas fa-tags"></i> Pricing

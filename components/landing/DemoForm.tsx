@@ -123,7 +123,7 @@ export default function DemoForm() {
       )}
       <p className="text-[11px] text-slate-400 text-center">We'll only use your details to arrange the demo.</p>
       <p className="text-xs text-center text-slate-500 dark:text-slate-400">
-        Prefer to reach out directly? <a href="mailto:info@eternitycrm.com" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">info@eternitycrm.com</a> · <a href="mailto:alfredkaziibwe19@gmail.com" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">alfredkaziibwe19@gmail.com</a> · <a href="tel:+256785557587" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">+256 785 557 587</a>
+        Prefer to reach out directly? <a href="mailto:info@eternitycrm.com" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">info@eternitycrm.com</a> · <a href="tel:+256785557587" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">+256 785 557 587</a>
       </p>
     </form>
   );

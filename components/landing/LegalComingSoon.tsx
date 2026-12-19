@@ -32,7 +32,7 @@ export default function LegalComingSoonPage({ title, description, path }: LegalP
 
           {/* No .reveal here — the reveal observer only mounts on the landing page. */}
           <div className="card p-8 md:p-10 mt-10">
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center mx-auto shadow-lg">
+            <span className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto shadow-lg">
               <i className="fas fa-hourglass-half text-white text-xl"></i>
             </span>
             <p className="chip bg-amber-50 text-amber-600 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900/60 mt-5 mx-auto">

@@ -56,13 +56,13 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
               <span className="block text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                 Eternity<span className="text-blue-600 dark:text-blue-400">CRM</span>
               </span>
-              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+              <span className="hidden sm:block lg:hidden xl:block text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
                 Believe in endless connections
               </span>
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm font-medium">
             <a href={`${linkPrefix}#platform`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Platform</a>
             <a href={`${linkPrefix}#channels`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Channels</a>
             <a href={`${linkPrefix}#ai`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">AI</a>
