@@ -8,6 +8,7 @@ import AnchorNav from "@/components/landing/AnchorNav";
 import StackDeck from "@/components/landing/StackDeck";
 import DemoForm from "@/components/landing/DemoForm";
 import AiCustomers from "@/components/landing/AiCustomers";
+import SalesAnalytics from "@/components/landing/SalesAnalytics";
 import {
   ProblemSolution,
   Channels,
@@ -95,6 +96,7 @@ export default function LandingPage() {
         <Security />
         <Faq />
       </div>
+      <SalesAnalytics />
       <AiCustomers />
       <DemoSection />
       <FinalCta />

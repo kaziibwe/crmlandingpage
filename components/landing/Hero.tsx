@@ -18,89 +18,75 @@ interface LogEntry {
   time: string;
 }
 
-// Sample data shown in the product preview.
+// Sample data only: the preview is a simulation, not a real account.
 const ACTIVITY: LogEntry[] = [
   { id: 1, icon: "fab fa-whatsapp text-emerald-500", text: "WhatsApp inbound · “Can you send the revised proposal?”", time: "09:41" },
   { id: 2, icon: "fas fa-envelope text-blue-500", text: "Email opened · Proposal_v3.pdf", time: "09:38" },
   { id: 3, icon: "fas fa-phone-volume text-amber-500", text: "Call completed · 6 min · MOS 4.5", time: "09:31" },
 ];
 
+type Stats = { leads: number; pipeline: number; conversations: number; unread: number; stages: number[] };
+
+const START: Stats = { leads: 128, pipeline: 84200, conversations: 1432, unread: 3, stages: [62, 45, 30, 18] };
+
+/** Events replayed in the feed, each with the figures it moves. */
+const EVENTS: (Omit<LogEntry, "id" | "time"> & { change: Partial<Omit<Stats, "stages">>; stage?: number })[] = [
+  { icon: "fas fa-qrcode text-rose-500", text: "New lead captured · Tech Summit", change: { leads: 1 }, stage: 0 },
+  { icon: "fas fa-comment-dots text-cyan-500", text: "SMS replied · Mugisha Logistics", change: { conversations: 1 } },
+  { icon: "fas fa-file-lines text-violet-500", text: "Proposal sent · Nakato Events", change: { pipeline: 1200 }, stage: 1 },
+  { icon: "fab fa-whatsapp text-emerald-500", text: "WhatsApp inbound · “Is Friday still on?”", change: { conversations: 1 } },
+  { icon: "fas fa-handshake text-amber-500", text: "Deal moved to Negotiation", change: {}, stage: 2 },
+  { icon: "fas fa-money-check-dollar text-emerald-500", text: "Payment received · $1,250", change: { pipeline: -1250 }, stage: 3 },
+  { icon: "fas fa-envelope text-blue-500", text: "Email opened · Quote_1042.pdf", change: { conversations: 1 } },
+];
+
 export default function Hero() {
-  const [insight, setInsight] = useState(
-    "Pipeline health is strong. Two deals in Negotiation haven't been contacted in 4 days — schedule follow-ups?"
-  );
-  const [streamLabel, setStreamLabel] = useState("streaming");
-  const [hasWindow, setHasWindow] = useState(false);
+  const [stats, setStats] = useState(START);
+  const [log, setLog] = useState(ACTIVITY);
+  const [insight, setInsight] = useState(INSIGHTS[0]);
+  const [streamLabel, setStreamLabel] = useState("updated");
 
+  // ---------- Live preview simulation ----------
   useEffect(() => {
-    setHasWindow(true);
-  }, []);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // ---------- AI insight typewriter ----------
-  useEffect(() => {
-    const RM = hasWindow ? (window.matchMedia("(prefers-reduced-motion: reduce)").matches) : false;
-    let i = 0, paused = false, started = false;
-    let timer: ReturnType<typeof setInterval> | null = null;
-    let timeout: ReturnType<typeof setTimeout> | null = null;
-    let card: HTMLElement | null = null;
+    let count = 0;
+    const feed = setInterval(() => {
+      if (document.hidden) return;
+      const event = EVENTS[count % EVENTS.length];
+      const id = ACTIVITY.length + ++count;
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setLog((prev) => [{ id, time, icon: event.icon, text: event.text }, ...prev].slice(0, 3));
+      setStats((prev) => ({
+        leads: prev.leads + (event.change.leads ?? 0),
+        pipeline: prev.pipeline + (event.change.pipeline ?? 0),
+        conversations: prev.conversations + (event.change.conversations ?? 0),
+        unread: Math.min(prev.unread + 1, 9),
+        // The stage this event touches grows; it resets before the bar gets too long.
+        stages: prev.stages.map((w, i) => (i !== event.stage ? w : w >= 80 ? START.stages[i] : w + 4)),
+      }));
+    }, 3000);
 
-    const typeNext = () => {
-      const msg = INSIGHTS[i++ % INSIGHTS.length];
-      let c = 0;
-      setStreamLabel("streaming");
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => {
-        if (hasWindow && (document.hidden || paused)) return;
-        c += 1;
-        setInsight(msg.slice(0, c));
-        if (c >= msg.length) {
-          if (timer) clearInterval(timer);
-          timer = null;
-          setStreamLabel("updated");
-          timeout = setTimeout(typeNext, 1600);
-        }
-      }, 16);
-    };
-
-    if (RM || !hasWindow || !('IntersectionObserver' in window)) {
-      const iv = setInterval(() => {
-        if (hasWindow && !document.hidden) {
-          i += 1;
-          setInsight(INSIGHTS[i % INSIGHTS.length]);
-        }
-      }, 8000);
-      return () => clearInterval(iv);
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting && !started) {
-            started = true;
-            typeNext();
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    const raf = requestAnimationFrame(() => {
-      card = document.getElementById("aiInsightCard");
-      if (card) {
-        const enter = () => { paused = true; };
-        const leave = () => { paused = false; };
-        card.addEventListener("mouseenter", enter);
-        card.addEventListener("mouseleave", leave);
-        io.observe(card);
+    let message = 0;
+    let length = INSIGHTS[0].length;
+    let pause = 180; // ticks to hold a finished insight (~4.5s)
+    const typing = setInterval(() => {
+      if (document.hidden) return;
+      if (length >= INSIGHTS[message].length) {
+        if (pause-- > 0) return;
+        message = (message + 1) % INSIGHTS.length;
+        length = 0;
+        pause = 180;
+        setStreamLabel("streaming");
       }
-    });
+      length += 1;
+      setInsight(INSIGHTS[message].slice(0, length));
+      if (length >= INSIGHTS[message].length) setStreamLabel("updated");
+    }, 25);
 
     return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      if (timer) clearInterval(timer);
-      if (timeout) clearTimeout(timeout);
+      clearInterval(feed);
+      clearInterval(typing);
     };
   }, []);
 
@@ -111,7 +97,7 @@ export default function Hero() {
         <div className="max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
           <div className="reveal">
             <a href="#ai-customers" className="chip bg-blue-50 text-blue-700 border-blue-200/70 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70 hover:-translate-y-0.5 transition">
-              <i className="fas fa-rocket"></i> Coming soon: AI that finds you customers <i className="fas fa-arrow-right text-[10px]"></i>
+              <i className="fas fa-rocket"></i> Coming soon: AI that finds you paying customers <i className="fas fa-arrow-right text-[10px]"></i>
             </a>
           </div>
           <h1 className="reveal text-4xl sm:text-5xl lg:text-[38px] xl:text-[48px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mt-5" data-delay="1">
@@ -145,9 +131,9 @@ export default function Hero() {
                 <div className="ml-auto flex items-center gap-2">
                   <span className="relative w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <i className="fas fa-bell text-[11px] text-slate-500 dark:text-slate-400"></i>
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">3</span>
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">{stats.unread}</span>
                   </span>
-                  <span className="chip bg-emerald-50 text-emerald-600 border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70"><i className="fas fa-circle text-[7px]"></i> Preview</span>
+                  <span className="chip bg-emerald-50 text-emerald-600 border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70"><i className="fas fa-circle text-[7px] animate-pulse"></i> Live demo</span>
                 </div>
               </div>
               <div className="grid grid-cols-[52px_minmax(0,1fr)] sm:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[52px_minmax(0,1fr)]">
@@ -181,17 +167,17 @@ export default function Hero() {
                   <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                     <div className="card !rounded-xl p-3 sm:p-4">
                       <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium">Open leads</p>
-                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">128</p>
+                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">{stats.leads}</p>
                       <p className="text-[9px] text-emerald-500 font-semibold mt-1"><i className="fas fa-arrow-trend-up"></i> this week</p>
                     </div>
                     <div className="card !rounded-xl p-3 sm:p-4">
                       <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium">Pipeline value</p>
-                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">$84.2k</p>
+                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">${(stats.pipeline / 1000).toFixed(1)}k</p>
                       <p className="text-[9px] text-blue-500 font-semibold mt-1"><i className="fas fa-robot"></i> AI forecast</p>
                     </div>
                     <div className="card !rounded-xl p-3 sm:p-4">
                       <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium">Conversations</p>
-                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">1,432</p>
+                      <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">{stats.conversations.toLocaleString("en-US")}</p>
                       <p className="text-[9px] text-violet-500 font-semibold mt-1"><i className="fas fa-tower-broadcast"></i> 4 channels</p>
                     </div>
                   </div>
@@ -205,24 +191,24 @@ export default function Hero() {
                       <div className="space-y-2">
                         <div className="flex items-center gap-2">
                           <span className="text-[9px] w-16 text-slate-400 shrink-0">Qualification</span>
-                          <div className="h-2 rounded-full bg-blue-500/90" style={{ width: "62%" }}></div>
+                          <div className="h-2 rounded-full transition-[width] duration-700 bg-blue-500/90" style={{ width: `${stats.stages[0]}%` }}></div>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-[9px] w-16 text-slate-400 shrink-0">Proposal</span>
-                          <div className="h-2 rounded-full bg-violet-500/90" style={{ width: "45%" }}></div>
+                          <div className="h-2 rounded-full transition-[width] duration-700 bg-violet-500/90" style={{ width: `${stats.stages[1]}%` }}></div>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-[9px] w-16 text-slate-400 shrink-0">Negotiation</span>
-                          <div className="h-2 rounded-full bg-amber-500/90" style={{ width: "30%" }}></div>
+                          <div className="h-2 rounded-full transition-[width] duration-700 bg-amber-500/90" style={{ width: `${stats.stages[2]}%` }}></div>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-[9px] w-16 text-slate-400 shrink-0">Closed Won</span>
-                          <div className="h-2 rounded-full bg-emerald-500/90" style={{ width: "18%" }}></div>
+                          <div className="h-2 rounded-full transition-[width] duration-700 bg-emerald-500/90" style={{ width: `${stats.stages[3]}%` }}></div>
                         </div>
                       </div>
                     </div>
                     {/* AI insight */}
-                    <div className="card !rounded-xl p-3 sm:p-4 md:col-span-2 lg:col-span-1 xl:col-span-2 bg-slate-50 dark:bg-slate-900 !border-blue-100 dark:!border-blue-900/50" id="aiInsightCard">
+                    <div className="card !rounded-xl p-3 sm:p-4 md:col-span-2 lg:col-span-1 xl:col-span-2 bg-slate-50 dark:bg-slate-900 !border-blue-100 dark:!border-blue-900/50">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center"><i className="fas fa-microchip text-white text-[10px]"></i></span>
                         <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">AI insight</p>
@@ -231,7 +217,7 @@ export default function Hero() {
                           <span className="stream-label">{streamLabel}</span>
                         </span>
                       </div>
-                      <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400 min-h-[2.9em]">
+                      <p className="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400 min-h-[8.2em] sm:min-h-[4.9em] md:min-h-[8.2em] lg:min-h-[4.9em] xl:min-h-[8.2em]">
                         {insight}
                         <span className="type-cursor" aria-hidden="true"></span>
                       </p>
@@ -247,14 +233,14 @@ export default function Hero() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="relative flex h-2 w-2">
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 animate-pulse"></span>
                         </span>
-                        <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Recent activity</p>
+                        <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Live activity</p>
                       </div>
                       <span className="text-[9px] text-slate-400">All channels · sample data</span>
                     </div>
                     <ul className="mt-2.5 space-y-1.5">
-                      {ACTIVITY.map((entry) => (
+                      {log.map((entry) => (
                         <li key={entry.id} className="log-line on">
                           <i className={entry.icon}></i>
                           <span>{entry.text}</span>
