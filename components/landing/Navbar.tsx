@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+
+const MEET_URL = "https://meet.eternitycrm.com";
 
 /**
  * linkPrefix: set to "/" on standalone pages (e.g. /privacy) so the section
@@ -10,6 +13,7 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
   const navRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
+  const isMeet = usePathname()?.startsWith("/eternitymeet") ?? false;
   // null = pre-hydration (SSR markup uses CSS to show the right icon);
   // once mounted, React renders exactly one icon based on real state.
   const [dark, setDark] = useState<boolean | null>(null);
@@ -62,6 +66,12 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
             </span>
           </a>
 
+
+          <div role="group" aria-label="Eternity products" className="hidden md:flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-0.5 text-xs font-semibold">
+            <a href="/" aria-current={isMeet ? undefined : "page"} className={`px-3 py-1.5 rounded-[10px] transition ${isMeet ? "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400" : "bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm"}`}>EternityCRM</a>
+            <a href="/eternitymeet" aria-current={isMeet ? "page" : undefined} className={`px-3 py-1.5 rounded-[10px] transition ${isMeet ? "bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"}`}>EternityMeet</a>
+          </div>
+
           <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm font-medium">
             <a href={`${linkPrefix}#platform`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Platform</a>
             <a href={`${linkPrefix}#channels`} className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Channels</a>
@@ -91,7 +101,11 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
             <a href="https://crm.eternitycrm.com/login" className="hidden sm:inline-flex text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 transition">
               Sign in
             </a>
-            <a href={`${linkPrefix}#demo`} className="btn-primary hidden lg:inline-flex !py-2.5 !px-5 text-sm">Book a demo</a>
+            {isMeet ? (
+              <a href={MEET_URL} className="btn-primary hidden sm:inline-flex !py-2.5 !px-5 text-sm">Start a meeting</a>
+            ) : (
+              <a href={`${linkPrefix}#demo`} className="btn-primary hidden lg:inline-flex !py-2.5 !px-5 text-sm">Book a demo</a>
+            )}
             <button
               aria-label="Open menu"
               aria-expanded={open}
@@ -108,6 +122,10 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
         ref={menuRef}
         className={`lg:hidden ${open ? "" : "hidden"} bg-white dark:bg-slate-950/95 backdrop-blur border-t border-slate-100 dark:border-slate-800 px-6 py-5 space-y-4 text-[15px] font-medium`}
       >
+        <div className="md:hidden flex gap-2 pb-1">
+          <a href="/" className={`flex-1 text-center rounded-lg border px-3 py-2 text-sm ${isMeet ? "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" : "border-blue-500 text-blue-600 dark:text-blue-400"}`}>EternityCRM</a>
+          <a href="/eternitymeet" className={`flex-1 text-center rounded-lg border px-3 py-2 text-sm ${isMeet ? "border-blue-500 text-blue-600 dark:text-blue-400" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>EternityMeet</a>
+        </div>
         <a href={`${linkPrefix}#platform`} className="block text-slate-600 dark:text-slate-300">Platform</a>
         <a href={`${linkPrefix}#channels`} className="block text-slate-600 dark:text-slate-300">Channels</a>
         <a href={`${linkPrefix}#ai`} className="block text-slate-600 dark:text-slate-300">AI</a>
@@ -115,6 +133,7 @@ export default function Navbar({ linkPrefix = "" }: { linkPrefix?: string } = {}
         <a href="/pricing" className="block text-slate-600 dark:text-slate-300">Pricing</a>
         <a href={`${linkPrefix}#security`} className="block text-slate-600 dark:text-slate-300">Security</a>
         <a href="https://crm.eternitycrm.com/login" className="block text-slate-600 dark:text-slate-300">Sign in</a>
+        {isMeet && <a href={MEET_URL} className="block font-semibold text-blue-600 dark:text-blue-400">Start a meeting</a>}
       </div>
     </nav>
   );
